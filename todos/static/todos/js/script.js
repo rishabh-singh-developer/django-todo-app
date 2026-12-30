@@ -1,7 +1,8 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Delete confirmation
+    // 1. Delete confirmation
+
     const deleteForms = document.querySelectorAll(".delete-form");
 
     deleteForms.forEach(function (form) {
@@ -21,7 +22,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // Close notification messages
+    // 2. Close notification messages
+
     const closeButtons = document.querySelectorAll(".message-close");
 
     closeButtons.forEach(function (button) {
@@ -33,7 +35,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // Display current date
+    // 3. Display current date
+
     const dateElement = document.getElementById("current-date");
 
     if (dateElement) {
@@ -48,5 +51,50 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     }
+
+
+    // 4. Theme toggle
+
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    function updateThemeButton(theme) {
+
+        if (theme === "dark") {
+
+            themeIcon.textContent = "☀";
+            themeLabel.textContent = "Light mode";
+
+            themeToggle.setAttribute("aria-pressed", "true");
+
+        } else {
+
+            themeIcon.textContent = "☾";
+            themeLabel.textContent = "Dark mode";
+
+            themeToggle.setAttribute("aria-pressed", "false");
+
+        }
+
+    }
+
+    const currentTheme = document.documentElement.dataset.theme || "light";
+
+    updateThemeButton(currentTheme);
+
+    themeToggle.addEventListener("click", function () {
+
+        const activeTheme = document.documentElement.dataset.theme;
+
+        const newTheme = activeTheme === "dark" ? "light" : "dark";
+
+        document.documentElement.dataset.theme = newTheme;
+
+        localStorage.setItem("taskflow-theme", newTheme);
+
+        updateThemeButton(newTheme);
+
+    });
 
 });

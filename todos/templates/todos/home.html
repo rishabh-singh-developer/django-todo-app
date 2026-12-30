@@ -6,13 +6,17 @@
 {% block content %}
 
 <section class="welcome-section">
+
     <div>
         <p class="eyebrow">YOUR WORKSPACE</p>
-        <h1>My Tasks</h1>
-        <p class="subtitle">Organize your day and get things done.</p>
+        <h1>My Tasks<span class="heading-dot">.</span></h1>
+        <p class="subtitle">
+            Organize your day, focus on what matters and get things done.
+        </p>
     </div>
 
     <div class="date-label" id="current-date"></div>
+
 </section>
 
 
@@ -21,19 +25,28 @@
 <section class="stats-grid">
 
     <div class="stat-card">
-        <span class="stat-icon blue">▤</span>
+        <div class="stat-top">
+            <span class="stat-icon blue">▤</span>
+            <span class="stat-label">OVERVIEW</span>
+        </div>
         <p>Total Tasks</p>
         <h2>{{ total_tasks }}</h2>
     </div>
 
     <div class="stat-card">
-        <span class="stat-icon green">✓</span>
+        <div class="stat-top">
+            <span class="stat-icon green">✓</span>
+            <span class="stat-label">DONE</span>
+        </div>
         <p>Completed</p>
         <h2>{{ completed_tasks }}</h2>
     </div>
 
     <div class="stat-card">
-        <span class="stat-icon orange">◷</span>
+        <div class="stat-top">
+            <span class="stat-icon orange">◷</span>
+            <span class="stat-label">IN PROGRESS</span>
+        </div>
         <p>Pending</p>
         <h2>{{ pending_tasks }}</h2>
     </div>
@@ -41,52 +54,82 @@
 </section>
 
 
-<!-- Progress -->
+<!-- Overall Progress -->
 
 <section class="progress-card">
 
     <div class="progress-heading">
+
         <div>
+            <p class="eyebrow">YOUR PERFORMANCE</p>
             <h3>Overall Progress</h3>
-            <p>Keep moving forward!</p>
+            <p>Every completed task is a step forward.</p>
         </div>
 
-        <strong>{{ progress }}%</strong>
+        <div class="progress-percentage">
+            {{ progress }}%
+        </div>
+
     </div>
 
-    <div class="progress-track">
-        <div class="progress-fill" style="width: {{ progress }}%;"></div>
+    <div
+        class="progress-track"
+        role="progressbar"
+        aria-valuenow="{{ progress }}"
+        aria-valuemin="0"
+        aria-valuemax="100">
+
+        <div
+            class="progress-fill"
+            style="width: {{ progress }}%;">
+        </div>
+
     </div>
 
 </section>
 
 
-<!-- Add Task -->
+<!-- Create Task -->
 
 <section class="panel add-panel">
 
     <div class="section-heading">
+
         <div>
+            <p class="eyebrow">GET STARTED</p>
             <h2>Create a Task</h2>
             <p>Add something you want to accomplish.</p>
         </div>
+
+        <span class="section-symbol">＋</span>
+
     </div>
 
-    <form method="POST" action="{% url 'add_task' %}" class="task-form">
+    <form
+        method="POST"
+        action="{% url 'add_task' %}"
+        class="task-form">
 
         {% csrf_token %}
 
         <div class="form-group">
+
             <label for="{{ form.title.id_for_label }}">Task Title</label>
+
             {{ form.title }}
+
             {% for error in form.title.errors %}
                 <small class="field-error">{{ error }}</small>
             {% endfor %}
+
         </div>
 
         <div class="form-group">
+
             <label for="{{ form.description.id_for_label }}">Description</label>
+
             {{ form.description }}
+
         </div>
 
         <div class="form-row">
@@ -104,7 +147,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary">
-            + Add Task
+            ＋ Create Task
         </button>
 
     </form>
@@ -117,30 +160,38 @@
 <section class="panel tasks-panel">
 
     <div class="section-heading">
+
         <div>
-            <h2>Task List</h2>
-            <p>Manage your daily activities.</p>
+            <p class="eyebrow">STAY ORGANIZED</p>
+            <h2>Your Task List</h2>
+            <p>Track and manage your daily activities.</p>
         </div>
 
-        <span class="task-count">{{ tasks|length }} shown</span>
+        <span class="task-count">
+            {{ tasks|length }} shown
+        </span>
+
     </div>
 
 
     <!-- Search and Filters -->
 
-    <form method="GET" action="{% url 'todo_home' %}" class="filter-bar">
+    <form
+        method="GET"
+        action="{% url 'todo_home' %}"
+        class="filter-bar">
 
         <input
             type="search"
             name="search"
             value="{{ search_query }}"
-            placeholder="Search tasks..."
-            class="search-input"
-        >
+            placeholder="Search your tasks..."
+            class="search-input">
 
         <select name="status" class="filter-select">
+
             <option value="all" {% if status == "all" %}selected{% endif %}>
-                All Tasks
+                All Status
             </option>
 
             <option value="pending" {% if status == "pending" %}selected{% endif %}>
@@ -150,9 +201,11 @@
             <option value="completed" {% if status == "completed" %}selected{% endif %}>
                 Completed
             </option>
+
         </select>
 
         <select name="priority" class="filter-select">
+
             <option value="">All Priorities</option>
 
             <option value="high" {% if priority == "high" %}selected{% endif %}>
@@ -166,16 +219,21 @@
             <option value="low" {% if priority == "low" %}selected{% endif %}>
                 Low
             </option>
+
         </select>
 
-        <button type="submit" class="btn btn-secondary">Apply</button>
+        <button type="submit" class="btn btn-secondary">
+            Apply Filters
+        </button>
 
-        <a href="{% url 'todo_home' %}" class="reset-link">Reset</a>
+        <a href="{% url 'todo_home' %}" class="reset-link">
+            Reset
+        </a>
 
     </form>
 
 
-    <!-- Tasks -->
+    <!-- Task Items -->
 
     <div class="task-list">
 
@@ -185,9 +243,10 @@
 
                 <div class="task-main">
 
-                    <form method="POST"
-                          action="{% url 'complete_task' task.id %}"
-                          class="status-form">
+                    <form
+                        method="POST"
+                        action="{% url 'complete_task' task.id %}"
+                        class="status-form">
 
                         {% csrf_token %}
 
@@ -195,7 +254,11 @@
                             type="submit"
                             class="status-button {% if task.is_completed %}checked{% endif %}"
                             aria-label="Toggle task status">
-                            {% if task.is_completed %}✓{% endif %}
+
+                            {% if task.is_completed %}
+                                ✓
+                            {% endif %}
+
                         </button>
 
                     </form>
@@ -223,9 +286,17 @@
                             {% endif %}
 
                             {% if task.is_completed %}
-                                <span class="status-text completed-text">Completed</span>
+
+                                <span class="status-text completed-text">
+                                    ● Completed
+                                </span>
+
                             {% else %}
-                                <span class="status-text pending-text">Pending</span>
+
+                                <span class="status-text pending-text">
+                                    ● Pending
+                                </span>
+
                             {% endif %}
 
                         </div>
@@ -237,18 +308,22 @@
 
                 <div class="task-actions">
 
-                    <a href="{% url 'edit_task' task.id %}"
-                       class="action-link edit-link">
+                    <a
+                        href="{% url 'edit_task' task.id %}"
+                        class="action-link edit-link">
                         Edit
                     </a>
 
-                    <form method="POST"
-                          action="{% url 'delete_task' task.id %}"
-                          class="delete-form">
+                    <form
+                        method="POST"
+                        action="{% url 'delete_task' task.id %}"
+                        class="delete-form">
 
                         {% csrf_token %}
 
-                        <button type="submit" class="action-link delete-link">
+                        <button
+                            type="submit"
+                            class="action-link delete-link">
                             Delete
                         </button>
 
@@ -261,9 +336,16 @@
         {% empty %}
 
             <div class="empty-state">
-                <div class="empty-icon">✓</div>
+
+                <div class="empty-icon">✦</div>
+
                 <h3>No tasks found</h3>
-                <p>Add a new task or change your search filters.</p>
+
+                <p>
+                    Your task list is looking empty.
+                    Add a new task or change your filters.
+                </p>
+
             </div>
 
         {% endfor %}
